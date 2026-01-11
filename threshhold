@@ -1,0 +1,20 @@
+THRESHOLD_ENTER_LONG  = 0.38      # buy when underpriced
+THRESHOLD_ENTER_SHORT = 0.62      # sell when overpriced
+THRESHOLD_EXIT_LONG   = 0.52
+THRESHOLD_EXIT_SHORT  = 0.48
+
+MOMENTUM_CONFIRMATION = 3         # need 3 consecutive ticks in direction
+MIN_VOLUME_1MIN       = 5000      # USDC - avoid dead markets
+
+current_price = get_mid_price()   # or last trade price
+
+if price_trend_up(last_5_prices) and current_price <= THRESHOLD_ENTER_LONG:
+    if consecutive_up >= MOMENTUM_CONFIRMATION and volume_ok:
+        buy with 1.5–3% slippage protection
+
+elif price_trend_down(...) and current_price >= THRESHOLD_ENTER_SHORT:
+    sell...
+
+# Always have exit rules - don't hold forever!
+if position > 0 and current_price >= THRESHOLD_EXIT_LONG:
+    sell everything
